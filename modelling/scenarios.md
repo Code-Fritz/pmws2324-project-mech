@@ -5,11 +5,11 @@
 ### Start: 
 Natascha and Clemens are playing "Connect Four".
 Clemens is the red player, Natascha the yellow one.  
-Natascha already has an open vertical row of 3 tokens in column.
+Natascha already has an open vertical row of 3 tokens in the first column.
 It's Natascha's turn
 
 ### Action:
-Natascha places one of her tokens at column 2.
+Natascha places one of her tokens at the first column.
 
 ### End:
 Natascha connected 4 of her tokens.  
@@ -27,10 +27,10 @@ The game-board has no tokens on it yet, because the game just started.
 It's Clemens turn.
 
 ### Action:
-Clemens places one of his tokens at column 4.
+Clemens places one of his tokens at the first column.
 
 ### End:
-The only token on the game-board is a red one at column 4.  
+The only token on the game-board is a red one at the first column.  
 It's Natascha's turn.
 
 -----------------------
