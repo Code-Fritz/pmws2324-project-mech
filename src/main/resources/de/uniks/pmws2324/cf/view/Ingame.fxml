@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
+
+
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: E3E3E3;">
+         <children>
+            <Canvas fx:id="gameBoardCanvas" height="600.0" width="490.0" HBox.hgrow="ALWAYS" />
+            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="800.0" prefWidth="900.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="193.0" prefWidth="339.0" spacing="20.0" style="-fx-border-color: #000000; -fx-border-width: 1.7; -fx-border-radius: 20; -fx-background-radius: 20; -fx-background-color: #F9F7ED;" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="59.0" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-width: 1.5; -fx-border-color: #000000; -fx-background-color: #7BD5FC;" VBox.vgrow="NEVER">
+                           <children>
+                              <Text layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Info" textAlignment="CENTER" wrappingWidth="59.200000000000045">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                           <VBox.margin>
+                              <Insets left="-10.0" top="-10.0" />
+                           </VBox.margin>
+                        </Pane>
+                        <TextFlow prefHeight="0.0" prefWidth="286.0" textAlignment="CENTER">
+                           <children>
+                              <Text fx:id="turnInfoLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="WhosTurn?-Info" textAlignment="CENTER" wrappingWidth="218.1367359161377">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="-10.0" />
+                           </VBox.margin>
+                        </TextFlow>
+                        <Separator prefWidth="200.0" />
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <ImageView fitHeight="79.0" fitWidth="77.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@redPlayerIcon.png" />
+                                 </image>
+                              </ImageView>
+                              <VBox prefHeight="100.0" prefWidth="137.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Text fx:id="player1NameLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Playername_Red" underline="true">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fx:id="player1ColourLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="Playercolour_Red">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                                 <padding>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <ImageView fitHeight="104.0" fitWidth="59.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@yellowPlayerIcon.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets left="5.0" right="10.0" />
+                                 </HBox.margin>
+                              </ImageView>
+                              <VBox prefHeight="90.0" prefWidth="220.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Text fx:id="player2NameLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Playername_Yellow" underline="true">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fx:id="player2ColourLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="Playercolour_Yellow">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                                 <padding>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="25.0" left="25.0" right="25.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                     </VBox.margin>
+                  </VBox>
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="194.0" prefWidth="339.0" spacing="20.0" style="-fx-border-color: #000000; -fx-border-width: 1.7; -fx-border-radius: 20; -fx-background-radius: 20; -fx-background-color: #F9F7ED;" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="59.0" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-width: 1.5; -fx-border-color: #000000; -fx-background-color: #7BD5FC;" VBox.vgrow="NEVER">
+                           <children>
+                              <Text layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Control" textAlignment="CENTER" wrappingWidth="59.200000000000045">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                           <VBox.margin>
+                              <Insets left="-10.0" top="-10.0" />
+                           </VBox.margin>
+                        </Pane>
+                        <Button fx:id="returnToSetupButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Return to Setup Screen..." textFill="#ecfdff" />
+                        <Button fx:id="saveButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Save Game for later..." textFill="#ecfdff" />
+                     </children>
+                     <padding>
+                        <Insets bottom="25.0" left="25.0" right="25.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                     </VBox.margin>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>
