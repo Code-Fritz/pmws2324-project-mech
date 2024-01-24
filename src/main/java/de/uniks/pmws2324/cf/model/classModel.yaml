@@ -1,4 +1,5 @@
 - c: 	org.fulib.classmodel.ClassModel
+  classes: 	token 	player 	field 	connectFour
   defaultCollectionType: 	c1
   defaultPropertyStyle: 	Bean
   defaultRoleType: 	"java.util.ArrayList<%s>"
@@ -6,10 +7,210 @@
   packageName: 	de.uniks.pmws2324.cf.model
   packageSrcFolder: 	"src/main/java/de/uniks/pmws2324/cf/model"
 
+- token: 	org.fulib.classmodel.Clazz
+  model: 	c
+  modified: 	false
+  name: 	Token
+  propertyStyle: 	Bean
+  roles: 	token_owner 	token_field
+
+- player: 	org.fulib.classmodel.Clazz
+  attributes: 	player_name 	player_colour 	player_tokensLeft
+  model: 	c
+  modified: 	false
+  name: 	Player
+  propertyStyle: 	Bean
+  roles: 	player_placedTokens 	player_game
+
+- field: 	org.fulib.classmodel.Clazz
+  attributes: 	field_TokenOnMe
+  model: 	c
+  modified: 	false
+  name: 	Field
+  propertyStyle: 	Bean
+  roles: 	field_token 	field_game 	field_below 	field_above 	field_right 	field_left
+
+- connectFour: 	org.fulib.classmodel.Clazz
+  attributes: 	connectFour_activePlayer
+  model: 	c
+  modified: 	false
+  name: 	ConnectFour
+  propertyStyle: 	Bean
+  roles: 	connectFour_firstField 	connectFour_players
+
 - c1: 	org.fulib.classmodel.CollectionType
   implClass: 	class java.util.ArrayList
   implTemplate: 	"java.util.ArrayList<%s>"
   itf: 	org.fulib.classmodel.CollectionInterface.List
   qualifiedImplName: 	java.util.ArrayList
   simpleImplName: 	ArrayList
+
+- token_owner: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	token
+  id: 	Token_owner
+  modified: 	false
+  name: 	owner
+  other: 	player_placedTokens
+  propertyStyle: 	Bean
+
+- token_field: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	token
+  id: 	Token_field
+  modified: 	false
+  name: 	field
+  other: 	field_token
+  propertyStyle: 	Bean
+
+- player_name: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_name
+  modified: 	false
+  name: 	name
+  propertyStyle: 	Bean
+  type: 	String
+  typeSignature: 	String
+
+- player_colour: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_colour
+  modified: 	false
+  name: 	colour
+  propertyStyle: 	Bean
+  type: 	String
+  typeSignature: 	String
+
+- player_tokensLeft: 	org.fulib.classmodel.Attribute
+  clazz: 	player
+  id: 	Player_tokensLeft
+  modified: 	false
+  name: 	tokensLeft
+  propertyStyle: 	Bean
+  type: 	int
+  typeSignature: 	int
+
+- player_placedTokens: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	42
+  clazz: 	player
+  collectionType: 	c1
+  id: 	Player_placedTokens
+  modified: 	false
+  name: 	placedTokens
+  other: 	token_owner
+  propertyStyle: 	Bean
+  roleType: 	"java.util.ArrayList<%s>"
+
+- player_game: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	player
+  id: 	Player_game
+  modified: 	false
+  name: 	game
+  other: 	connectFour_players
+  propertyStyle: 	Bean
+
+- field_TokenOnMe: 	org.fulib.classmodel.Attribute
+  clazz: 	field
+  id: 	Field_TokenOnMe
+  modified: 	false
+  name: 	TokenOnMe
+  propertyStyle: 	Bean
+  type: 	boolean
+  typeSignature: 	boolean
+
+- field_token: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	field
+  id: 	Field_token
+  modified: 	false
+  name: 	token
+  other: 	token_field
+  propertyStyle: 	Bean
+
+- field_game: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	field
+  id: 	Field_game
+  modified: 	false
+  name: 	game
+  other: 	connectFour_firstField
+  propertyStyle: 	Bean
+
+- field_below: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	field
+  id: 	Field_below
+  modified: 	false
+  name: 	below
+  other: 	field_above
+  propertyStyle: 	Bean
+
+- field_above: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	field
+  id: 	Field_above
+  modified: 	false
+  name: 	above
+  other: 	field_below
+  propertyStyle: 	Bean
+
+- field_right: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	field
+  id: 	Field_right
+  modified: 	false
+  name: 	right
+  other: 	field_left
+  propertyStyle: 	Bean
+
+- field_left: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	field
+  id: 	Field_left
+  modified: 	false
+  name: 	left
+  other: 	field_right
+  propertyStyle: 	Bean
+
+- connectFour_activePlayer: 	org.fulib.classmodel.Attribute
+  clazz: 	connectFour
+  id: 	ConnectFour_activePlayer
+  modified: 	false
+  name: 	activePlayer
+  propertyStyle: 	Bean
+  type: 	Player
+  typeSignature: 	Player
+
+- connectFour_firstField: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	1
+  clazz: 	connectFour
+  id: 	ConnectFour_firstField
+  modified: 	false
+  name: 	firstField
+  other: 	field_game
+  propertyStyle: 	Bean
+
+- connectFour_players: 	org.fulib.classmodel.AssocRole
+  aggregation: 	false
+  cardinality: 	42
+  clazz: 	connectFour
+  collectionType: 	c1
+  id: 	ConnectFour_players
+  modified: 	false
+  name: 	players
+  other: 	player_game
+  propertyStyle: 	Bean
+  roleType: 	"java.util.ArrayList<%s>"
 
