@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
+
+
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox layoutX="109.0" layoutY="86.0" prefHeight="200.0" prefWidth="100.0" spacing="15.0" style="-fx-background-color: E3E3E3;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <TextFlow textAlignment="CENTER">
+               <children>
+                  <Text fx:id="winnerInfoLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="WinnerInfo">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Text>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" top="15.0" />
+               </VBox.margin>
+            </TextFlow>
+            <Separator prefWidth="200.0" />
+            <Button fx:id="revengeButton" contentDisplay="TOP" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 13; -fx-font-weight: bold; -fx-underline: true;" text="LooserName wants revenge" textFill="#ecfdff" textOverrun="CLIP" VBox.vgrow="ALWAYS">
+               <graphic>
+                  <TextFlow>
+                     <children>
+                        <Text fill="#ecfdff" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Grrrrrr!">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </TextFlow>
+               </graphic>
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Button>
+            <Button fx:id="toSetupScreenButton" contentDisplay="TOP" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 13; -fx-font-weight: bold; -fx-underline: true;" text="Return to Setup Screen" textFill="#ecfdff" textOverrun="CLIP" VBox.vgrow="ALWAYS">
+               <graphic>
+                  <TextFlow>
+                     <children>
+                        <Text fill="#ecfdff" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Yeah!!!!!">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </TextFlow>
+               </graphic>
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
