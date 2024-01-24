@@ -7,7 +7,6 @@ import org.fulib.builder.reflect.Link;
 import java.util.List;
 
 public class GenModel implements ClassModelDecorator {
-
     class ConnectFour
     {
         //ConnectFour-References
@@ -59,7 +58,6 @@ public class GenModel implements ClassModelDecorator {
         @Link("token")
         Field field;
     }
-
 
     @Override
     public void decorate(ClassModelManager m) {
