@@ -14,7 +14,6 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-
 <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: E3E3E3;">
@@ -132,7 +131,7 @@
                               <Insets left="-10.0" top="-10.0" />
                            </VBox.margin>
                         </Pane>
-                        <Button fx:id="returnToSetupButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Return to Setup Screen..." textFill="#ecfdff" />
+                        <Button fx:id="returnToSetupButton" cancelButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Return to Setup Screen..." textFill="#ecfdff" />
                         <Button fx:id="saveButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Save Game for later..." textFill="#ecfdff" />
                      </children>
                      <padding>
