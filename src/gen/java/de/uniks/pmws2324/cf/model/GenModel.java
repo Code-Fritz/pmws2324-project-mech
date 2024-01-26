@@ -4,6 +4,7 @@ import org.fulib.builder.ClassModelDecorator;
 import org.fulib.builder.ClassModelManager;
 import org.fulib.builder.reflect.Link;
 
+
 import java.util.List;
 
 public class GenModel implements ClassModelDecorator {
@@ -21,6 +22,7 @@ public class GenModel implements ClassModelDecorator {
     {
         //Player-Attributes
         String name;
+        //TODO make it color
         String colour;
         int tokensLeft;
         //Player-References
