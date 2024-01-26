@@ -15,15 +15,15 @@ public class GameService {
     private ConnectFour connectFour;
 
     //Getter
-
     public ConnectFour getConnectFour() {
         return connectFour;
     }
 
-    public void initGame(String player1Name, String player2Name)
+
+    public GameService initGame(String player1Name, String player2Name)
     {
-        //generate game-board 6*7 out of new Fields with left, right, above, below references
-        // Array is just existing in initGame()
+        //generate game-board (Constants.ROWS*COLUMNS) out of new Fields with left, right, above, below references
+        // Array is just existing in initGame()!
         Field [][] genFields =new Field[ROWS+1][COLUMNS+1];
         for (int row=0 ; row<ROWS; row++)
         {
@@ -48,7 +48,9 @@ public class GameService {
                 .setFirstField(genFields[0][0])
                 .withPlayers(new Player().setColour(COLORPLAYER1).setTokensLeft(TOKENSPERPLAYER).setName(player1Name),
                         new Player().setColour(COLORPLAYER2).setTokensLeft(TOKENSPERPLAYER).setName(player2Name));
+        //activePLayer is set to the 1st one
         connectFour.setActivePlayer(connectFour.getPlayers().get(0));
+        return this;
     }
 
     //returns the first Field of a passed column

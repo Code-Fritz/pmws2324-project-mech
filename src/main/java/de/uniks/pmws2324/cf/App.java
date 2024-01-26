@@ -23,6 +23,7 @@ public class App extends Application {
         // erstelle alle controller und ausgelagerte MEthoden (hier) zum anzeigen aller Szenen stage.show(andere szene(gerendert von Controller nach init()))
         // setze Größe der Stage nach Größe der Scene
         // TODO implement
+        //showGameOverScreen(Phase.WINNER1, new Player().setName("1"), new Player().setName("2"));
     }
 
     //public method to show SetupScreen from everywhere
@@ -35,22 +36,22 @@ public class App extends Application {
     }
 
     //public method to show IngameScreen from everywhere
-    public void showIngameScreen()
+    public void showIngameScreen(String player1Name, String player2Name)
     {
         cleanController();
         //set this.myController to new created IngameController
-        this.myController = new IngameController(this);
+        this.myController = new IngameController(this, player1Name, player2Name);
         initRenderShowController();
 
     }
 
     //public method to show IngameScreen from everywhere
     // for GamOverScreen relevant information has to be passed
-    public void showGameOverScreen(Phase phase, Player winner, Player loser)
+    public void showGameOverScreen(Phase phase, Player player1, Player player2)
     {
         cleanController();
         //set this.myController to new created GameOverController
-        this.myController = new GameOverController(this, phase, winner, loser);
+        this.myController = new GameOverController(this, phase, player1, player2);
         initRenderShowController();
 
     }

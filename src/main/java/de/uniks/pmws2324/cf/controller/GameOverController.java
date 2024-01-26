@@ -4,22 +4,34 @@ import de.uniks.pmws2324.cf.App;
 import de.uniks.pmws2324.cf.Main;
 import de.uniks.pmws2324.cf.model.Player;
 import de.uniks.pmws2324.cf.util.*;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 
 public class GameOverController extends Controller{
 
+    @FXML
+    Text playAgainEmotionLabel;
+    @FXML
+    Text winnerInfoLabel;
+    @FXML
+    Button playAgainButton;
+    @FXML
+    Button toSetupScreenButton;
     private Phase phase;
-    private Player winner;
-    private Player loser;
+    private Player player1;
+    private Player player2;
 
-    public GameOverController(App app, Phase phase, Player winner, Player loser) {
+    public GameOverController(App app, Phase phase, Player player1, Player player2) {
         super(app);
         this.phase = phase;
-        this.winner = winner;
-        this.loser = loser;
+        this.player1 = player1;
+        this.player2 = player2;
     }
 
     @Override
@@ -36,19 +48,55 @@ public class GameOverController extends Controller{
     }
 
     @Override
-    public Parent render() {
-        //TODO buttons verknüpfen
-        // methoden dafür schreiben ;
-        //TODO initialwerte für labels
+    public Parent render()
+    {
+        //setting initialValue for the WinnerInfo and playAgain-Button depending on the phase
+        switch (phase)
+        {
+            case GAME:
+                winnerInfoLabel.setText("Something went wrong...");
+                System.out.println("Something went wrong. Game loaded GameOverScreen, although the actual Phase is Game...");
+                break;
+            case WINNER1:
+                winnerInfoLabel.setText(player1.getName() + " won the Game!!!");
+                playAgainButton.setText(player2.getName() + " wants revenge...");
+                break;
+            case WINNER2:
+                winnerInfoLabel.setText(player2.getName() + " won the Game!!!");
+                playAgainButton.setText(player1.getName() + " wants revenge...");
+                break;
+            case TIE:
+                winnerInfoLabel.setText("It's a tie");
+                playAgainEmotionLabel.setText("Mhhhh...");
+                playAgainButton.setText("Let's play again...");
+                break;
+        }
+
+        //register buttons
+        playAgainButton.setOnAction(this::handlePlayAgain);
+        toSetupScreenButton.setOnAction(this::handleToSetupScreen);
 
         return this.parent;
     }
 
+    //app will destroy this GameOverController and show new InGameScreen
+    // which starts a new Game with same Playernames (they are passed)
+    private void handlePlayAgain(ActionEvent actionEvent) {
+        app.showIngameScreen(player1.getName(), player2.getName());
+    }
+
+    //app will destroy this GameOverController and show a new SetupScreen
+    private void handleToSetupScreen(ActionEvent actionEvent) {
+        app.showSetupScreen();
+    }
+
+
+
     @Override
     public void destroy() {
         this.phase = null;
-        this.winner = null;
-        this.loser = null;
+        this.player1 = null;
+        this.player2 = null;
         super.destroy();
     }
 }
