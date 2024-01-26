@@ -84,17 +84,33 @@ public class GameService {
         }
     }
 
-    /*public Phase finishMove()
+    //made for a game with 2 players!!
+    //sets activePlayer to the currently inactive player
+    private void alternateActPlayers()
     {
-        //TODO winner checken
-        //TODO phase zurückgeben (enum)
-        //TODO active player weitersetzen, wenn pahse game
+        Player player1 = connectFour.getPlayers().get(0);
+        Player player2 = connectFour.getPlayers().get(1);
+        if (player1 == connectFour.getActivePlayer()) {
+            connectFour.setActivePlayer(player2);}
+        else if (player2 == connectFour.getActivePlayer()) {
+            connectFour.setActivePlayer(player1);}
+    }
 
-    }*/
+    public Phase finishMove()
+    {
+        //check for winner/tie/game
+        Phase phase = checkPhase();
+        //set the new activePlayer
+        alternateActPlayers();
+        return phase;
+    }
 
+
+    //Method returns Enum Phase: outgoing from the last placedToken(from active PLayer) it checks,
+    // whether this token led to a player winning, a tie, or just normal game-phase
+    // returns winner1 for players.get(0), winner2 for players.get(1)
     public Phase checkPhase()
     {
-
         //Save the last placed token
         Token currentToken = connectFour.getActivePlayer().getPlacedTokens().get(connectFour.getActivePlayer().getPlacedTokens().size()-1);
         //check vertically, step down (currentToken is the highest one in column)

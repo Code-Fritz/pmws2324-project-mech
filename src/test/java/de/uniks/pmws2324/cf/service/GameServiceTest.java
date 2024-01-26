@@ -62,11 +62,17 @@ public class GameServiceTest {
         GameService gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
 
+        //saving LeftTokens from Player1
+        int tL1 = gameService.getConnectFour().getPlayers().get(0).getTokensLeft();
+
         //fill 1st column with tokens
         for (int i=0; i<ROWS; i++)
         {
             //check whether the placement was successful and returned true
             assertTrue(gameService.placeToken(1));
+            //checking whether leftTokens of the active player get reduced correctly
+            tL1--;
+            assertEquals(tL1, gameService.getConnectFour().getPlayers().get(0).getTokensLeft());
         }
         //try to add another token to 1st column and check, whether false is returned
         assertFalse(gameService.placeToken(1));
@@ -162,5 +168,34 @@ public class GameServiceTest {
         gameService.placeToken(7);
         //check for tie
         assertEquals(Phase.TIE, gameService.checkPhase());
+    }
+
+    //Test shall not test the functions of checkPhase() or placeToken()
+    // !!! Therefore it tests the private Method alternateActPLayers() & the correct return of finishMove() !!!
+    @Test
+    public void FinishMoveTest()
+    {
+        //create Game
+        GameService gameService = new GameService();
+        gameService.initGame("Clemens", "Natascha");
+
+        // creating little gamescenario
+        // Testing for alternating actPlayers & the return GAME from finshMove()
+        for (int i = 0; i<3; i++)
+        {
+            assertEquals(gameService.getConnectFour().getActivePlayer(), gameService.getConnectFour().getPlayers().get(0));
+            gameService.placeToken(1);
+            assertEquals(gameService.finishMove(), Phase.GAME);
+            assertEquals(gameService.getConnectFour().getActivePlayer(), gameService.getConnectFour().getPlayers().get(1));
+            gameService.placeToken(2);
+            assertEquals(gameService.finishMove(), Phase.GAME);
+        }
+        //checking for return WINNER...
+        assertEquals(gameService.getConnectFour().getActivePlayer(), gameService.getConnectFour().getPlayers().get(0));
+        gameService.placeToken(1);
+        assertEquals(gameService.finishMove(), Phase.WINNER1);
+        assertEquals(gameService.getConnectFour().getActivePlayer(), gameService.getConnectFour().getPlayers().get(1));
+        gameService.placeToken(2);
+        assertEquals(gameService.finishMove(), Phase.WINNER2);
     }
 }

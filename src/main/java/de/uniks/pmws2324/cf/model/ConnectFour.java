@@ -150,6 +150,5 @@ public class ConnectFour
    {
       this.setFirstField(null);
       this.withoutPlayers(new ArrayList<>(this.getPlayers()));
-      this.setActivePlayer(null);
    }
 }
