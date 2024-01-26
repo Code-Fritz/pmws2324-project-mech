@@ -1,14 +1,87 @@
 package de.uniks.pmws2324.cf;
 
+import de.uniks.pmws2324.cf.controller.*;
+import de.uniks.pmws2324.cf.model.Player;
+import de.uniks.pmws2324.cf.util.Phase;
+import fr.brouillard.oss.cssfx.CSSFX;
 import javafx.application.Application;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.kordamp.bootstrapfx.BootstrapFX;
 
 public class App extends Application {
+    private Stage stage;
+    private Controller myController;
+
+    //is called at the start of programm: shall show the Setup-Screen in its stage
     @Override
     public void start(Stage primaryStage) throws Exception {
+        this.stage = primaryStage;
+        stage.setTitle("ConnectFour");
+        showSetupScreen();
         //TODO sorge dafür, dass starten setupscreen geladen wird
         // erstelle alle controller und ausgelagerte MEthoden (hier) zum anzeigen aller Szenen stage.show(andere szene(gerendert von Controller nach init()))
         // setze Größe der Stage nach Größe der Scene
         // TODO implement
+    }
+
+    //public method to show SetupScreen from everywhere
+    public void showSetupScreen()
+    {
+        cleanController();
+        //set this.myController to new created SetupController
+        this.myController = new SetupController(this);
+        initRenderShowController();
+    }
+
+    //public method to show IngameScreen from everywhere
+    public void showIngameScreen()
+    {
+        cleanController();
+        //set this.myController to new created IngameController
+        this.myController = new IngameController(this);
+        initRenderShowController();
+
+    }
+
+    //public method to show IngameScreen from everywhere
+    // for GamOverScreen relevant information has to be passed
+    public void showGameOverScreen(Phase phase, Player winner, Player loser)
+    {
+        cleanController();
+        //set this.myController to new created GameOverController
+        this.myController = new GameOverController(this, phase, winner, loser);
+        initRenderShowController();
+
+    }
+
+    //init, render and show current myController on this.stage
+    public void initRenderShowController()
+    {
+        myController.init();
+        Scene scene = new Scene(myController.render());
+        //TODO schauen ob notwendig
+        // scene.getStylesheets().add(BootstrapFX.bootstrapFXStylesheet());
+        // CSSFX.start();
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    //deletes and destroys the current myController
+    // should be used when switching scenes(&thereby controllers), so the old controllers get garbagecollected properly
+    private void cleanController()
+    {
+        if (myController!=null)
+        {
+            myController.destroy();
+            this.myController = null;
+        }
+    }
+
+    @Override
+    public void stop()
+    {
+        cleanController();
+        this.stage = null;
     }
 }
