@@ -1,12 +1,8 @@
 package de.uniks.pmws2324.cf.service;
 
-import de.uniks.pmws2324.cf.Constants;
 import de.uniks.pmws2324.cf.model.*;
 import de.uniks.pmws2324.cf.util.Phase;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 import static de.uniks.pmws2324.cf.Constants.*;
@@ -46,8 +42,8 @@ public class GameService {
         // 2 new Players with Colour and Tokennumber from Constants & passed name are added to the ConnectFours' players-list
         connectFour = new ConnectFour()
                 .setFirstField(genFields[0][0])
-                .withPlayers(new Player().setColour(COLORPLAYER1).setTokensLeft(TOKENSPERPLAYER).setName(player1Name),
-                        new Player().setColour(COLORPLAYER2).setTokensLeft(TOKENSPERPLAYER).setName(player2Name));
+                .withPlayers(new Player().setColour(COLOR1STRING).setTokensLeft(TOKENSPERPLAYER).setName(player1Name),
+                        new Player().setColour(COLOR2STRING).setTokensLeft(TOKENSPERPLAYER).setName(player2Name));
         //activePLayer is set to the 1st one
         connectFour.setActivePlayer(connectFour.getPlayers().get(0));
         return this;

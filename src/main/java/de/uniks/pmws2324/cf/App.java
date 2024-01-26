@@ -22,6 +22,7 @@ public class App extends Application {
         //TODO sorge dafür, dass starten setupscreen geladen wird
         // erstelle alle controller und ausgelagerte MEthoden (hier) zum anzeigen aller Szenen stage.show(andere szene(gerendert von Controller nach init()))
         // setze Größe der Stage nach Größe der Scene
+        // position ebefalls noch kacke, weil verschoben
         // TODO implement
         //showGameOverScreen(Phase.WINNER1, new Player().setName("1"), new Player().setName("2"));
     }

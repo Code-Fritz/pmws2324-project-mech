@@ -43,12 +43,12 @@ public class GameServiceTest {
         //check 1st Player
         assertNotNull(player.get(0));
         assertEquals("Clemens", player.get(0).getName());
-        assertEquals(COLORPLAYER1, player.get(0).getColour());
+        assertEquals(COLOR1STRING, player.get(0).getColour());
         assertEquals(21, player.get(0).getTokensLeft());
         //check 2nd Player
         assertNotNull(player.get(1));
         assertEquals("Natascha", player.get(1).getName());
-        assertEquals(COLORPLAYER2, player.get(1).getColour());
+        assertEquals(COLOR2STRING, player.get(1).getColour());
         assertEquals(21, player.get(1).getTokensLeft());
 
         //check whether there is an active player

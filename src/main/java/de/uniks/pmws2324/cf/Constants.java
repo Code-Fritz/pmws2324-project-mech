@@ -6,9 +6,16 @@ import javafx.scene.paint.Color;
 //central place für all constants
 public class Constants {
     //TODO make it color
-    public static final String COLORPLAYER1 = "RED";
-    public static final String COLORPLAYER2 = "YELLOW";
+    public static final String COLOR1STRING = "RED";
+    public static final String COLOR2STRING = "YELLOW";
+    public static final Color COLOREMPTY = Color.rgb(227,227,227);
+    public static final Color COLOR1 = Color.DARKRED;
+    public static final Color COLOR2 = Color.YELLOW;
     public static final int ROWS = 6;
     public static final int COLUMNS = 7;
     public static final int TOKENSPERPLAYER = ROWS*COLUMNS/2;
+
+
+    //Constants for drawing on Canvas
+    public static final int TOKENSPACE = 10;
 }
