@@ -5,7 +5,11 @@ import de.uniks.pmws2324.cf.model.Player;
 import de.uniks.pmws2324.cf.util.Phase;
 import fr.brouillard.oss.cssfx.CSSFX;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.layout.HBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import org.kordamp.bootstrapfx.BootstrapFX;
 
@@ -53,8 +57,7 @@ public class App extends Application {
         cleanController();
         //set this.myController to new created GameOverController
         this.myController = new GameOverController(this, phase, player1, player2);
-        initRenderShowController();
-
+        Platform.runLater(this::initRenderShowController);
     }
 
     //init, render and show current myController on this.stage

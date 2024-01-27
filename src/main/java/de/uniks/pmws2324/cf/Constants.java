@@ -14,6 +14,7 @@ public class Constants {
     public static final int ROWS = 6;
     public static final int COLUMNS = 7;
     public static final int TOKENSPERPLAYER = ROWS*COLUMNS/2;
+    public static final int DELAYGAMEOVER = 2500;
 
 
     //Constants for drawing on Canvas

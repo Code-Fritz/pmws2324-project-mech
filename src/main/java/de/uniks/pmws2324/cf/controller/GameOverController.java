@@ -9,9 +9,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.effect.BlurType;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
+
+import static de.uniks.pmws2324.cf.Constants.COLOR1;
+import static de.uniks.pmws2324.cf.Constants.COLOR2;
 
 public class GameOverController extends Controller{
 
@@ -50,6 +55,10 @@ public class GameOverController extends Controller{
     @Override
     public Parent render()
     {
+        DropShadow shadow = new  DropShadow();
+        shadow.setHeight(20);
+        shadow.setOffsetY(3);
+        shadow.setSpread(0.4);
         //setting initialValue for the WinnerInfo and playAgain-Button depending on the phase
         switch (phase)
         {
@@ -58,10 +67,14 @@ public class GameOverController extends Controller{
                 System.out.println("Something went wrong. Game loaded GameOverScreen, although the actual Phase is Game...");
                 break;
             case WINNER1:
+                shadow.setColor(COLOR1);
+                winnerInfoLabel.setEffect(shadow);
                 winnerInfoLabel.setText(player1.getName() + " won the Game!!!");
                 playAgainButton.setText(player2.getName() + " wants revenge...");
                 break;
             case WINNER2:
+                shadow.setColor(COLOR2);
+                winnerInfoLabel.setEffect(shadow);
                 winnerInfoLabel.setText(player2.getName() + " won the Game!!!");
                 playAgainButton.setText(player1.getName() + " wants revenge...");
                 break;
