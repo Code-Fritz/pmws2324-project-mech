@@ -18,8 +18,6 @@ public class SetupController extends Controller {
     TextField player2Textfield;
     @FXML
     Button startGameButton;
-    @FXML
-    Button loadGameButton;
 
     public SetupController(App app) {
         super(app);
@@ -45,9 +43,6 @@ public class SetupController extends Controller {
         player2Textfield.setText("Type a name....");
         //register buttons
         startGameButton.setOnAction(this::handleNewGame);
-        loadGameButton.setOnAction(this::handleLoadGame);
-        //TODO methoden dafür schreiben ;
-
         return this.parent;
     }
 
@@ -57,10 +52,5 @@ public class SetupController extends Controller {
     private void handleNewGame(ActionEvent actionEvent)
     {
         app.showIngameScreen(player1Textfield.getText(), player2Textfield.getText());
-    }
-
-    private void handleLoadGame(ActionEvent actionEvent)
-    {
-        //Todo implement save and load a game
     }
 }

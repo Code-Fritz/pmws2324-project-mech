@@ -1,11 +1,11 @@
 package de.uniks.pmws2324.cf.controller;
 
+
 import de.uniks.pmws2324.cf.App;
 import static de.uniks.pmws2324.cf.Constants.*;
 import de.uniks.pmws2324.cf.Main;
 import de.uniks.pmws2324.cf.model.ConnectFour;
 import de.uniks.pmws2324.cf.model.Field;
-import de.uniks.pmws2324.cf.model.Player;
 import de.uniks.pmws2324.cf.service.GameService;
 import de.uniks.pmws2324.cf.util.PCLTriple;
 import de.uniks.pmws2324.cf.util.Phase;
@@ -17,12 +17,10 @@ import javafx.scene.Parent;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
-import javafx.scene.control.ColorPicker;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 
-import javax.naming.Context;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.IOException;
@@ -49,8 +47,6 @@ public class IngameController extends Controller {
     Text player2ColourLabel;
     @FXML
     Button returnToSetupButton;
-    @FXML
-    Button saveButton;
 
     private boolean gameOver = false;
     private GameService gameService;
@@ -87,20 +83,14 @@ public class IngameController extends Controller {
         refreshAnimation.start();
         //register buttons
         returnToSetupButton.setOnAction(this::handleReturnToSetup);
-        saveButton.setOnAction(this::handleSaveGame);
         //clicking on the gameboard runs handleMouseClick and passes it the Click-Coordinates
         gameBoardCanvas.setOnMouseClicked(mouseEvent -> handleMouseClick(mouseEvent.getX(), mouseEvent.getY()));
-
         //create new PCL, register it on ConnectFour-Object, save PCL-Triple for removal
         // will refresh all labels
         // one PCL is enough, because after Token is set ActivePlayer is always changed
         PropertyChangeListener handleActivePlayerChange = this::refresh;
         gameService.getConnectFour().listeners().addPropertyChangeListener(gameService.getConnectFour().PROPERTY_ACTIVE_PLAYER, handleActivePlayerChange);
         pcls.add(new PCLTriple(gameService.getConnectFour().PROPERTY_ACTIVE_PLAYER, handleActivePlayerChange, gameService.getConnectFour()));
-        
-        //TODO buttons verknüpfen
-        // methoden dafür schreiben
-
         return this.parent;
     }
 
@@ -152,10 +142,6 @@ public class IngameController extends Controller {
     // a new SetupScreen will be shown
     private void handleReturnToSetup(ActionEvent actionEvent) {
         app.showSetupScreen();
-    }
-
-    private void handleSaveGame(ActionEvent actionEvent) {
-        //TODO implement laden und speichern eines SPiels
     }
 
     //after .start(): calls drawGameBoard every FXFrame until .stop()
