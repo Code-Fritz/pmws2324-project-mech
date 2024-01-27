@@ -29,10 +29,10 @@ public class GameOverController extends Controller{
     @FXML
     Button toSetupScreenButton;
     private Phase phase;
-    private Player player1;
-    private Player player2;
+    private String player1;
+    private String player2;
 
-    public GameOverController(App app, Phase phase, Player player1, Player player2) {
+    public GameOverController(App app, Phase phase, String player1, String player2) {
         super(app);
         this.phase = phase;
         this.player1 = player1;
@@ -69,14 +69,14 @@ public class GameOverController extends Controller{
             case WINNER1:
                 shadow.setColor(COLOR1);
                 winnerInfoLabel.setEffect(shadow);
-                winnerInfoLabel.setText(player1.getName() + " won the Game!!!");
-                playAgainButton.setText(player2.getName() + " wants revenge...");
+                winnerInfoLabel.setText(player1 + " won the Game!!!");
+                playAgainButton.setText(player2 + " wants revenge...");
                 break;
             case WINNER2:
                 shadow.setColor(COLOR2);
                 winnerInfoLabel.setEffect(shadow);
-                winnerInfoLabel.setText(player2.getName() + " won the Game!!!");
-                playAgainButton.setText(player1.getName() + " wants revenge...");
+                winnerInfoLabel.setText(player2 + " won the Game!!!");
+                playAgainButton.setText(player1 + " wants revenge...");
                 break;
             case TIE:
                 winnerInfoLabel.setText("It's a tie");
@@ -95,7 +95,7 @@ public class GameOverController extends Controller{
     //app will destroy this GameOverController and show new InGameScreen
     // which starts a new Game with same Playernames (they are passed)
     private void handlePlayAgain(ActionEvent actionEvent) {
-        app.showIngameScreen(player1.getName(), player2.getName());
+        app.showIngameScreen(player1, player2);
     }
 
     //app will destroy this GameOverController and show a new SetupScreen

@@ -3,8 +3,11 @@ package de.uniks.pmws2324.cf.controller;
 import de.uniks.pmws2324.cf.App;
 import static de.uniks.pmws2324.cf.Constants.*;
 import de.uniks.pmws2324.cf.Main;
+import de.uniks.pmws2324.cf.model.ConnectFour;
 import de.uniks.pmws2324.cf.model.Field;
+import de.uniks.pmws2324.cf.model.Player;
 import de.uniks.pmws2324.cf.service.GameService;
+import de.uniks.pmws2324.cf.util.PCLTriple;
 import de.uniks.pmws2324.cf.util.Phase;
 import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
@@ -20,14 +23,18 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 
 import javax.naming.Context;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.IOException;
-import java.util.Objects;
-import java.util.Timer;
-import java.util.TimerTask;
+import java.util.*;
 
 
 public class IngameController extends Controller {
 
+    @FXML
+    Text player1TokensLeftLabel;
+    @FXML
+    Text player2TokensLeftLabel;
     @FXML
     Canvas gameBoardCanvas;
     @FXML
@@ -47,6 +54,9 @@ public class IngameController extends Controller {
 
     private boolean gameOver = false;
     private GameService gameService;
+    //List to store all registered PropertyChangeListeners with its Properties and Objects
+    // for removal in destroy()
+    private List<PCLTriple> pcls = new ArrayList<>();
 
     public IngameController(App app, String player1Name, String player2Name) {
         super(app);
@@ -72,7 +82,7 @@ public class IngameController extends Controller {
     @Override
     public Parent render() {
         //set initial Labelvalues
-        refresh();
+        refresh(null);
         //draws Gameboard onto the Canvas every frame from now on
         refreshAnimation.start();
         //register buttons
@@ -80,13 +90,23 @@ public class IngameController extends Controller {
         saveButton.setOnAction(this::handleSaveGame);
         //clicking on the gameboard runs handleMouseClick and passes it the Click-Coordinates
         gameBoardCanvas.setOnMouseClicked(mouseEvent -> handleMouseClick(mouseEvent.getX(), mouseEvent.getY()));
+
+        //create new PCL, register it on ConnectFour-Object, save PCL-Triple for removal
+        // will refresh all labels
+        // one PCL is enough, because after Token is set ActivePlayer is always changed
+        PropertyChangeListener handleActivePlayerChange = this::refresh;
+        gameService.getConnectFour().listeners().addPropertyChangeListener(gameService.getConnectFour().PROPERTY_ACTIVE_PLAYER, handleActivePlayerChange);
+        pcls.add(new PCLTriple(gameService.getConnectFour().PROPERTY_ACTIVE_PLAYER, handleActivePlayerChange, gameService.getConnectFour()));
+        
         //TODO buttons verknüpfen
         // methoden dafür schreiben
-        //TODO PCLs
 
         return this.parent;
     }
 
+
+    //Timer necessary for delay, needs to be canceled in destroy()
+    Timer delay = new Timer();
     //this method handles the interaction of the users via mouseclicks on Canvas and the datamodel
     // its called, everytime the user clicks on the Canvas
     // it places Tokens in the right Column and shows GameOverScreen if finishMove() returns something different from Phase.Game
@@ -115,11 +135,11 @@ public class IngameController extends Controller {
                         gameOver = true;
                         turnInfoLabel.setText("Game is over...please wait...");
                         turnInfoLabel.setEffect(new DropShadow());
-                        Timer delay = new Timer();
+
                         delay.schedule(new TimerTask() {
                             @Override
                             public void run() {
-                                app.showGameOverScreen(afterClick, gameService.getConnectFour().getPlayers().get(0), gameService.getConnectFour().getPlayers().get(1));
+                                app.showGameOverScreen(afterClick, gameService.getConnectFour().getPlayers().get(0).getName(), gameService.getConnectFour().getPlayers().get(1).getName());
                             }
                         },DELAYGAMEOVER);
                     }
@@ -135,9 +155,6 @@ public class IngameController extends Controller {
     }
 
     private void handleSaveGame(ActionEvent actionEvent) {
-        //TODO zl
-        gameService.placeToken(1);
-        System.out.println("1Token");
         //TODO implement laden und speichern eines SPiels
     }
 
@@ -151,14 +168,15 @@ public class IngameController extends Controller {
         }
     };
 
-
     //method sets LabelValues and shall be called if relevant attributes change in datamodel
-    private void refresh() {
+    private void refresh(PropertyChangeEvent propertyChangeEvent) {
         turnInfoLabel.setText("It's " + gameService.getConnectFour().getActivePlayer().getName() + "'s turn...");
         player1NameLabel.setText("Player: " + gameService.getConnectFour().getPlayers().get(0).getName());
         player2NameLabel.setText("Player: " + gameService.getConnectFour().getPlayers().get(1).getName());
         player1ColourLabel.setText("Colour: " + gameService.getConnectFour().getPlayers().get(0).getColour());
         player2ColourLabel.setText("Colour: " + gameService.getConnectFour().getPlayers().get(1).getColour());
+        player1TokensLeftLabel.setText( (TOKENSPERPLAYER - gameService.getConnectFour().getPlayers().get(0).getPlacedTokens().size()) + " Tokens left");
+        player2TokensLeftLabel.setText( (TOKENSPERPLAYER - gameService.getConnectFour().getPlayers().get(1).getPlacedTokens().size()) + " Tokens left");
     }
 
     //because it isn't possible to manipulate things, drawn on the canvas in the past,
@@ -216,8 +234,21 @@ public class IngameController extends Controller {
 
     @Override
     public void destroy() {
+        //removal of all registered PCLs
+        for (PCLTriple pclTriple : pcls) {
+            if (pclTriple.object() instanceof ConnectFour)
+            {
+                ((ConnectFour) pclTriple.object()).listeners().removePropertyChangeListener(pclTriple.property(), pclTriple.listener());
+            }
+        }
+        //delayTimer(for Delay between winning and GameOverScreen)
+        delay.cancel();
+        delay.purge();
+        delay = null;
+        //AnimationTimer (updates Canvas every frame)
         this.refreshAnimation.stop();
         this.refreshAnimation = null;
+        //connection to datamodel
         this.gameService = null;
         super.destroy();
     }

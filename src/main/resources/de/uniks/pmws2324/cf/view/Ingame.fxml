@@ -13,7 +13,6 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-
 <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" style="-fx-background-color: E3E3E3;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.uniks.pmws2324.cf.controller.IngameController">
    <children>
       <Canvas fx:id="gameBoardCanvas" height="650.0" width="700.0" HBox.hgrow="ALWAYS" />
@@ -53,7 +52,7 @@
                               <Image url="@redPlayerIcon.png" />
                            </image>
                         </ImageView>
-                        <VBox prefHeight="100.0" prefWidth="137.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="100.0" prefWidth="137.0" spacing="10.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Text fx:id="player1NameLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Playername_Red" underline="true">
                                  <font>
@@ -61,6 +60,11 @@
                                  </font>
                               </Text>
                               <Text fx:id="player1ColourLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="Playercolour_Red">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Text>
+                              <Text fx:id="player1TokensLeftLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="TokensLeft">
                                  <font>
                                     <Font size="13.0" />
                                  </font>
@@ -85,7 +89,7 @@
                               <Insets left="5.0" right="10.0" />
                            </HBox.margin>
                         </ImageView>
-                        <VBox prefHeight="90.0" prefWidth="220.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="90.0" prefWidth="220.0" spacing="10.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Text fx:id="player2NameLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Playername_Yellow" underline="true">
                                  <font>
@@ -93,6 +97,11 @@
                                  </font>
                               </Text>
                               <Text fx:id="player2ColourLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="Playercolour_Yellow">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Text>
+                              <Text fx:id="player2TokensLeftLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="TokensLeft">
                                  <font>
                                     <Font size="13.0" />
                                  </font>

@@ -1,17 +1,11 @@
 package de.uniks.pmws2324.cf;
 
 import de.uniks.pmws2324.cf.controller.*;
-import de.uniks.pmws2324.cf.model.Player;
 import de.uniks.pmws2324.cf.util.Phase;
-import fr.brouillard.oss.cssfx.CSSFX;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
-import javafx.scene.effect.DropShadow;
-import javafx.scene.layout.HBox;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import org.kordamp.bootstrapfx.BootstrapFX;
 
 public class App extends Application {
     private Stage stage;
@@ -52,7 +46,7 @@ public class App extends Application {
 
     //public method to show IngameScreen from everywhere
     // for GamOverScreen relevant information has to be passed
-    public void showGameOverScreen(Phase phase, Player player1, Player player2)
+    public void showGameOverScreen(Phase phase, String player1, String player2)
     {
         cleanController();
         //set this.myController to new created GameOverController
