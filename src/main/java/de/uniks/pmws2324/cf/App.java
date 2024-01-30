@@ -22,8 +22,6 @@ public class App extends Application {
         // erstelle alle controller und ausgelagerte MEthoden (hier) zum anzeigen aller Szenen stage.show(andere szene(gerendert von Controller nach init()))
         // setze Größe der Stage nach Größe der Scene
         // position ebefalls noch kacke, weil verschoben
-        // TODO implement
-        //showGameOverScreen(Phase.WINNER1, new Player().setName("1"), new Player().setName("2"));
     }
 
     //public method to show SetupScreen from everywhere
@@ -56,13 +54,12 @@ public class App extends Application {
     }
 
     //init, render and show current myController on this.stage
+    //TODO hat es nochmal ein Problrm damit gegeben, dass der letzte Token nicht mehr angezeigt wurde?
     public void initRenderShowController()
     {
         myController.init();
         Scene scene = new Scene(myController.render());
-        //TODO schauen ob notwendig
-        // scene.getStylesheets().add(BootstrapFX.bootstrapFXStylesheet());
-        // CSSFX.start();
+        stage.close();
         stage.setScene(scene);
         stage.show();
     }

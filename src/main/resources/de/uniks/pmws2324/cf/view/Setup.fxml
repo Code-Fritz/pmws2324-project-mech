@@ -64,7 +64,7 @@
                               </Text>
                            </children>
                         </TextFlow>
-                        <TextField fx:id="player1Textfield" prefHeight="26.0" prefWidth="138.0" text="Please type a name..." />
+                        <TextField fx:id="player1Textfield" prefHeight="26.0" prefWidth="138.0" />
                         <TextFlow prefHeight="30.0" prefWidth="399.0">
                            <children>
                               <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Yellow Player" underline="true" wrappingWidth="70.1929931640625">
@@ -74,7 +74,7 @@
                               </Text>
                            </children>
                         </TextFlow>
-                        <TextField fx:id="player2Textfield" prefHeight="26.0" prefWidth="138.0" text="Please type a name..." />
+                        <TextField fx:id="player2Textfield" prefHeight="26.0" prefWidth="138.0" />
                      </children>
                   </VBox>
                   <Button fx:id="startGameButton" defaultButton="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Start the new game" textFill="#ecfdff">

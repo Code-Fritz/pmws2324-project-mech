@@ -21,27 +21,40 @@ public class GameService {
         //generate game-board (Constants.ROWS*COLUMNS) out of new Fields with left, right, above, below references
         // Array is just existing in initGame()!
         Field [][] genFields =new Field[ROWS+1][COLUMNS+1];
-        for (int row=0 ; row<ROWS; row++)
+        for (int row=1 ; row<ROWS+1; row++)
         {
-            for (int column=0 ; column<COLUMNS; column++)
+            for (int column=1 ; column<COLUMNS+1; column++)
             {
-                genFields[row][column] = new Field();
+                genFields[row][column] = new Field()
+                        .setLeft(genFields[row][column-1])
+                        .setAbove(genFields[row-1][column]);
+
             }
         }
-        for (int row=0 ; row<ROWS; row++)
-        {
-            for (int column=0 ; column<COLUMNS; column++)
-            {
-                genFields[row][column]
-                        .setRight(genFields[row][column+1])
-                        .setBelow(genFields[row+1][column]);
-            }
-        }
+// TODO wenn nicht besser funzt, damm musst halt das hier nehmen
+//        Field [][] genFields =new Field[ROWS+1][COLUMNS+1];
+//        for (int row=0 ; row<ROWS; row++)
+//        {
+//            for (int column=0 ; column<COLUMNS; column++)
+//            {
+//                genFields[row][column] = new Field();
+//            }
+//        }
+//        for (int row=0 ; row<ROWS; row++)
+//        {
+//            for (int column=0 ; column<COLUMNS; column++)
+//            {
+//                genFields[row][column]
+//                        .setRight(genFields[row][column+1])
+//                        .setBelow(genFields[row+1][column]);
+//            }
+//        }
 
         //a new ConnectFour-Game, with its first field & players
         // 2 new Players with Colour and Tokennumber from Constants & passed name are added to the ConnectFours' players-list
+        //Todo first player zu 0/0
         connectFour = new ConnectFour()
-                .setFirstField(genFields[0][0])
+                .setFirstField(genFields[1][1])
                 .withPlayers(new Player().setColour(COLOR1STRING).setTokensLeft(TOKENSPERPLAYER).setName(player1Name),
                         new Player().setColour(COLOR2STRING).setTokensLeft(TOKENSPERPLAYER).setName(player2Name));
         //activePLayer is set to the 1st one

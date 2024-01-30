@@ -30,6 +30,8 @@ import java.util.*;
 public class IngameController extends Controller {
 
     @FXML
+    Button giveUpButton;
+    @FXML
     Text player1TokensLeftLabel;
     @FXML
     Text player2TokensLeftLabel;
@@ -83,6 +85,7 @@ public class IngameController extends Controller {
         refreshAnimation.start();
         //register buttons
         returnToSetupButton.setOnAction(this::handleReturnToSetup);
+        giveUpButton.setOnAction(this::handleGiveUp);
         //clicking on the gameboard runs handleMouseClick and passes it the Click-Coordinates
         gameBoardCanvas.setOnMouseClicked(mouseEvent -> handleMouseClick(mouseEvent.getX(), mouseEvent.getY()));
         //create new PCL, register it on ConnectFour-Object, save PCL-Triple for removal
@@ -92,6 +95,18 @@ public class IngameController extends Controller {
         gameService.getConnectFour().listeners().addPropertyChangeListener(gameService.getConnectFour().PROPERTY_ACTIVE_PLAYER, handleActivePlayerChange);
         pcls.add(new PCLTriple(gameService.getConnectFour().PROPERTY_ACTIVE_PLAYER, handleActivePlayerChange, gameService.getConnectFour()));
         return this.parent;
+    }
+
+    //opens GameOverScreen and passes current player as looser
+    private void handleGiveUp(ActionEvent actionEvent)
+    {
+        if (gameService.getConnectFour().getActivePlayer()==gameService.getConnectFour().getPlayers().get(0))
+        {
+            app.showGameOverScreen(Phase.WINNER2, gameService.getConnectFour().getPlayers().get(0).getName(), gameService.getConnectFour().getPlayers().get(1).getName());
+        }
+        else {
+            app.showGameOverScreen(Phase.WINNER1, gameService.getConnectFour().getPlayers().get(0).getName(), gameService.getConnectFour().getPlayers().get(1).getName());
+        }
     }
 
 

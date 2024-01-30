@@ -21,7 +21,7 @@ public class GameServiceTest {
         //Assert whether the gameboard was constructed correctly
         //does ConnectFour has a 1st field?
         assertNotNull(gameService.getConnectFour().getFirstField());
-        //go through whole gameboard: check if it is 7*6
+        //go through whole gameboard(snakelike): check if it is 7*6
         Field actF = gameService.getConnectFour().getFirstField();
         for (int r = 0; r < 3;r++)
         {

@@ -139,6 +139,7 @@
                      </VBox.margin>
                   </Pane>
                   <Button fx:id="returnToSetupButton" cancelButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Return to Setup Screen..." textFill="#ecfdff" />
+                  <Button fx:id="giveUpButton" cancelButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Give up :(" textFill="#ecfdff" />
                </children>
                <padding>
                   <Insets bottom="25.0" left="25.0" right="25.0" />

@@ -39,8 +39,8 @@ public class SetupController extends Controller {
     @Override
     public Parent render() {
         //set initial Textfield-Text
-        player1Textfield.setText("Type a name...");
-        player2Textfield.setText("Type a name....");
+        player1Textfield.setPromptText("Type a name...");
+        player2Textfield.setPromptText("Type a name....");
         //register buttons
         startGameButton.setOnAction(this::handleNewGame);
         return this.parent;
