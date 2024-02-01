@@ -47,9 +47,9 @@
                   <Separator prefWidth="200.0" />
                   <HBox prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <ImageView fitHeight="79.0" fitWidth="77.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="player1Icon" fitHeight="92.0" fitWidth="85.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@redPlayerIcon.png" />
+                              <Image url="@playerIcon.png" />
                            </image>
                         </ImageView>
                         <VBox prefHeight="100.0" prefWidth="137.0" spacing="10.0" HBox.hgrow="ALWAYS">
@@ -81,9 +81,9 @@
                   </HBox>
                   <HBox prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <ImageView fitHeight="104.0" fitWidth="59.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="104.0" fitWidth="85.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@yellowPlayerIcon.png" />
+                              <Image url="@playerIcon.png" />
                            </image>
                            <HBox.margin>
                               <Insets left="5.0" right="10.0" />

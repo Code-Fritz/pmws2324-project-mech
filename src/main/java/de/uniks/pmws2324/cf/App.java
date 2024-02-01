@@ -5,12 +5,35 @@ import de.uniks.pmws2324.cf.util.Phase;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 
 public class App extends Application {
     private Stage stage;
     private Controller myController;
+    private Color colorPlayer1;
+    private Color colorPlayer2;
+
+    public Color getColorPlayer1() {
+        return colorPlayer1;
+    }
+
+    public Color getColorPlayer2() {
+        return colorPlayer2;
+    }
+
+    public void setColorPlayer1(Color colorPlayer1) {
+        this.colorPlayer1 = colorPlayer1;
+    }
+
+    public void setColorPlayer2(Color colorPlayer2) {
+        this.colorPlayer2 = colorPlayer2;
+    }
+
+    public Controller getMyController() {
+        return myController;
+    }
 
     //is called at the start of programm: shall show the Setup-Screen in its stage
     @Override

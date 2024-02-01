@@ -18,6 +18,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 
@@ -29,6 +30,8 @@ import java.util.*;
 
 public class IngameController extends Controller {
 
+    @FXML
+    ImageView player1Icon;
     @FXML
     Button giveUpButton;
     @FXML
@@ -62,7 +65,10 @@ public class IngameController extends Controller {
         gameService = new GameService().initGame(player1Name, player2Name);
     }
 
-    //TODO 2. Konstruktor für Gameerstellung aus Datei
+    public GameService getGameService() {
+        return gameService;
+    }
+
 
     @Override
     public void init() {
@@ -81,6 +87,9 @@ public class IngameController extends Controller {
     public Parent render() {
         //set initial Labelvalues
         refresh(null);
+        //set backgroundcolours of playerIcons
+        //TODO set backgroundcolor of PlayerIcons :), nicht gebrauchte icons löschen, ausrichtung player 2 fixen
+        //player1Icon.
         //draws Gameboard onto the Canvas every frame from now on
         refreshAnimation.start();
         //register buttons
@@ -222,9 +231,9 @@ public class IngameController extends Controller {
                     context.setFill(COLOREMPTY);
                     context.setStroke(Color.BLACK);
                 } else if (actF.getToken().getOwner() == gameService.getConnectFour().getPlayers().get(0)) {
-                    context.setFill(COLOR1);
+                    context.setFill(app.getColorPlayer1());
                 }else if (actF.getToken().getOwner() == gameService.getConnectFour().getPlayers().get(1)) {
-                    context.setFill(COLOR2);
+                    context.setFill(app.getColorPlayer2());
                 }
                 context.fillRoundRect(actX,actY,tokenWidth, tokenWidth,tokenWidth,tokenWidth);
                 actF = actF.getBelow();

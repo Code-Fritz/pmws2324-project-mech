@@ -1,17 +1,21 @@
 package de.uniks.pmws2324.cf.controller;
 
 import de.uniks.pmws2324.cf.*;
-import de.uniks.pmws2324.cf.service.GameService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.ColorPicker;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
 public class SetupController extends Controller {
+    @FXML
+    ColorPicker colourPicker2;
+    @FXML
+    ColorPicker colourPicker1;
     @FXML
     TextField player1Textfield;
     @FXML
@@ -41,6 +45,9 @@ public class SetupController extends Controller {
         //set initial Textfield-Text
         player1Textfield.setPromptText("Type a name...");
         player2Textfield.setPromptText("Type a name....");
+        //set standard colors
+        colourPicker1.setValue(Constants.STANDARDCOLOR1);
+        colourPicker2.setValue(Constants.STANDARDCOLOR2);
         //register buttons
         startGameButton.setOnAction(this::handleNewGame);
         return this.parent;
@@ -51,6 +58,17 @@ public class SetupController extends Controller {
     // those are fetched from the 2 textfields
     private void handleNewGame(ActionEvent actionEvent)
     {
-        app.showIngameScreen(player1Textfield.getText(), player2Textfield.getText());
+        if(player1Textfield.getText().isEmpty() && player2Textfield.getText().isEmpty())
+        {
+            app.setColorPlayer1(colourPicker1.getValue());
+            app.setColorPlayer2(colourPicker2.getValue());
+            app.showIngameScreen(Constants.STANDARDNAME1, Constants.STANDARDNAME2);
+
+        }else {
+            app.setColorPlayer1(colourPicker1.getValue());
+            app.setColorPlayer2(colourPicker2.getValue());
+            app.showIngameScreen(player1Textfield.getText(), player2Textfield.getText());
+
+        }
     }
 }

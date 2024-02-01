@@ -2,21 +2,19 @@ package de.uniks.pmws2324.cf.controller;
 
 import de.uniks.pmws2324.cf.App;
 import de.uniks.pmws2324.cf.Main;
-import de.uniks.pmws2324.cf.model.Player;
 import de.uniks.pmws2324.cf.util.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.effect.BlurType;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
 
-import static de.uniks.pmws2324.cf.Constants.COLOR1;
-import static de.uniks.pmws2324.cf.Constants.COLOR2;
+import static de.uniks.pmws2324.cf.Constants.STANDARDCOLOR1;
+import static de.uniks.pmws2324.cf.Constants.STANDARDCOLOR2;
 
 public class GameOverController extends Controller{
 
@@ -67,13 +65,13 @@ public class GameOverController extends Controller{
                 System.out.println("Something went wrong. Game loaded GameOverScreen, although the actual Phase is Game...");
                 break;
             case WINNER1:
-                shadow.setColor(COLOR1);
+                shadow.setColor(app.getColorPlayer1());
                 winnerInfoLabel.setEffect(shadow);
                 winnerInfoLabel.setText(player1 + " won the Game!!!");
                 playAgainButton.setText(player2 + " wants revenge...");
                 break;
             case WINNER2:
-                shadow.setColor(COLOR2);
+                shadow.setColor(app.getColorPlayer2());
                 winnerInfoLabel.setEffect(shadow);
                 winnerInfoLabel.setText(player2 + " won the Game!!!");
                 playAgainButton.setText(player1 + " wants revenge...");
