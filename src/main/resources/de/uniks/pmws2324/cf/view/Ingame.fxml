@@ -59,16 +59,11 @@
                               </ImageView>
                            </children>
                         </StackPane>
-                        <VBox prefHeight="100.0" prefWidth="137.0" spacing="10.0" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="100.0" prefWidth="137.0" spacing="15.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Text fx:id="player1NameLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Playername_Red" underline="true">
                                  <font>
                                     <Font size="14.0" />
-                                 </font>
-                              </Text>
-                              <Text fx:id="player1ColourLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="Playercolour_Red">
-                                 <font>
-                                    <Font size="13.0" />
                                  </font>
                               </Text>
                               <Text fx:id="player1TokensLeftLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="TokensLeft">
@@ -98,16 +93,11 @@
                               </ImageView>
                            </children>
                         </StackPane>
-                        <VBox prefHeight="90.0" prefWidth="220.0" spacing="10.0" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="90.0" prefWidth="220.0" spacing="15.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Text fx:id="player2NameLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Playername_Yellow" underline="true">
                                  <font>
                                     <Font size="14.0" />
-                                 </font>
-                              </Text>
-                              <Text fx:id="player2ColourLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="Playercolour_Yellow">
-                                 <font>
-                                    <Font size="13.0" />
                                  </font>
                               </Text>
                               <Text fx:id="player2TokensLeftLabel" strokeType="OUTSIDE" strokeWidth="0.0" text="TokensLeft">

@@ -55,11 +55,7 @@ public class IngameController extends Controller {
     @FXML
     Text player1NameLabel;
     @FXML
-    Text player1ColourLabel;
-    @FXML
     Text player2NameLabel;
-    @FXML
-    Text player2ColourLabel;
     @FXML
     Button returnToSetupButton;
 
@@ -193,8 +189,6 @@ public class IngameController extends Controller {
         turnInfoLabel.setText("It's " + gameService.getConnectFour().getActivePlayer().getName() + "'s turn...");
         player1NameLabel.setText("Player: " + gameService.getConnectFour().getPlayers().get(0).getName());
         player2NameLabel.setText("Player: " + gameService.getConnectFour().getPlayers().get(1).getName());
-        player1ColourLabel.setText("Colour: " + gameService.getConnectFour().getPlayers().get(0).getColour());
-        player2ColourLabel.setText("Colour: " + gameService.getConnectFour().getPlayers().get(1).getColour());
         player1TokensLeftLabel.setText( (TOKENSPERPLAYER - gameService.getConnectFour().getPlayers().get(0).getPlacedTokens().size()) + " Tokens left");
         player2TokensLeftLabel.setText( (TOKENSPERPLAYER - gameService.getConnectFour().getPlayers().get(1).getPlacedTokens().size()) + " Tokens left");
     }

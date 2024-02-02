@@ -36,8 +36,8 @@ public class GameService {
         // 2 new Players with Colour and Tokennumber from Constants & passed name are added to the ConnectFours' players-list
         connectFour = new ConnectFour()
                 .setFirstField(genFields[1][1])
-                .withPlayers(new Player().setColour(COLOR1STRING).setTokensLeft(TOKENSPERPLAYER).setName(player1Name),
-                        new Player().setColour(COLOR2STRING).setTokensLeft(TOKENSPERPLAYER).setName(player2Name));
+                .withPlayers(new Player().setName(player1Name),
+                        new Player().setName(player2Name));
         //activePLayer is set to the 1st one
         connectFour.setActivePlayer(connectFour.getPlayers().get(0));
         return this;
@@ -71,7 +71,7 @@ public class GameService {
                 actF = actF.getBelow();
             }
             //a Token of the active Player is placed at this field, his number of leftTokens is reduced by 1
-            actF.setToken(new Token().setOwner(connectFour.getActivePlayer().setTokensLeft(connectFour.getActivePlayer().getTokensLeft()-1)));
+            actF.setToken(new Token().setOwner(connectFour.getActivePlayer()));
             return true;
         }
     }
@@ -177,7 +177,7 @@ public class GameService {
             {return Phase.WINNER2;}
         }
         //when all 21 Tokens each are placed, there is a tie
-        else if (connectFour.getPlayers().get(0).getTokensLeft() + connectFour.getPlayers().get(1).getTokensLeft() == 0)
+        else if (connectFour.getPlayers().get(0).getPlacedTokens().size() + connectFour.getPlayers().get(1).getPlacedTokens().size() == ROWS*COLUMNS)
             {return Phase.TIE;}
 
         return Phase.GAME;

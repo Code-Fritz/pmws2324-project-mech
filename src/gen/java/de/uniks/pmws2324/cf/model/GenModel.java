@@ -23,8 +23,6 @@ public class GenModel implements ClassModelDecorator {
         //Player-Attributes
         String name;
         //TODO überprüfen, was notwendig?
-        String colour;
-        int tokensLeft;
         //Player-References
         @Link ("players")
         ConnectFour game;
@@ -34,13 +32,12 @@ public class GenModel implements ClassModelDecorator {
 
     class Field
     {
-        //Field-Attributes
-        boolean TokenOnMe;
         //Field-References
         @Link ("firstField")
         ConnectFour game;
         @Link ("field")
         Token token;
+
         //Field-Structure
         @Link ("above")
         Field below;

@@ -3,14 +3,12 @@ import java.beans.PropertyChangeSupport;
 
 public class Field
 {
-   public static final String PROPERTY_TOKEN_ON_ME = "TokenOnMe";
    public static final String PROPERTY_TOKEN = "token";
    public static final String PROPERTY_GAME = "game";
    public static final String PROPERTY_BELOW = "below";
    public static final String PROPERTY_ABOVE = "above";
    public static final String PROPERTY_RIGHT = "right";
    public static final String PROPERTY_LEFT = "left";
-   private boolean TokenOnMe;
    private Token token;
    private ConnectFour game;
    private Field below;
@@ -18,24 +16,6 @@ public class Field
    private Field right;
    private Field left;
    protected PropertyChangeSupport listeners;
-
-   public boolean isTokenOnMe()
-   {
-      return this.TokenOnMe;
-   }
-
-   public Field setTokenOnMe(boolean value)
-   {
-      if (value == this.TokenOnMe)
-      {
-         return this;
-      }
-
-      final boolean oldValue = this.TokenOnMe;
-      this.TokenOnMe = value;
-      this.firePropertyChange(PROPERTY_TOKEN_ON_ME, oldValue, value);
-      return this;
-   }
 
    public Token getToken()
    {

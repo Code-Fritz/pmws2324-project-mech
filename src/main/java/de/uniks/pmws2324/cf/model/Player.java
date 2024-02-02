@@ -9,13 +9,9 @@ import java.beans.PropertyChangeSupport;
 public class Player
 {
    public static final String PROPERTY_NAME = "name";
-   public static final String PROPERTY_COLOUR = "colour";
-   public static final String PROPERTY_TOKENS_LEFT = "tokensLeft";
    public static final String PROPERTY_PLACED_TOKENS = "placedTokens";
    public static final String PROPERTY_GAME = "game";
    private String name;
-   private String colour;
-   private int tokensLeft;
    private List<Token> placedTokens;
    private ConnectFour game;
    protected PropertyChangeSupport listeners;
@@ -35,42 +31,6 @@ public class Player
       final String oldValue = this.name;
       this.name = value;
       this.firePropertyChange(PROPERTY_NAME, oldValue, value);
-      return this;
-   }
-
-   public String getColour()
-   {
-      return this.colour;
-   }
-
-   public Player setColour(String value)
-   {
-      if (Objects.equals(value, this.colour))
-      {
-         return this;
-      }
-
-      final String oldValue = this.colour;
-      this.colour = value;
-      this.firePropertyChange(PROPERTY_COLOUR, oldValue, value);
-      return this;
-   }
-
-   public int getTokensLeft()
-   {
-      return this.tokensLeft;
-   }
-
-   public Player setTokensLeft(int value)
-   {
-      if (value == this.tokensLeft)
-      {
-         return this;
-      }
-
-      final int oldValue = this.tokensLeft;
-      this.tokensLeft = value;
-      this.firePropertyChange(PROPERTY_TOKENS_LEFT, oldValue, value);
       return this;
    }
 
@@ -191,7 +151,6 @@ public class Player
    {
       final StringBuilder result = new StringBuilder();
       result.append(' ').append(this.getName());
-      result.append(' ').append(this.getColour());
       return result.substring(1);
    }
 

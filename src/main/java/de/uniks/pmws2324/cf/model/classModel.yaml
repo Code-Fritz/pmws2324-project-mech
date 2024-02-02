@@ -15,7 +15,7 @@
   roles: 	token_owner 	token_field
 
 - player: 	org.fulib.classmodel.Clazz
-  attributes: 	player_name 	player_colour 	player_tokensLeft
+  attributes: 	player_name
   model: 	c
   modified: 	false
   name: 	Player
@@ -23,7 +23,6 @@
   roles: 	player_placedTokens 	player_game
 
 - field: 	org.fulib.classmodel.Clazz
-  attributes: 	field_TokenOnMe
   model: 	c
   modified: 	false
   name: 	Field
@@ -74,24 +73,6 @@
   type: 	String
   typeSignature: 	String
 
-- player_colour: 	org.fulib.classmodel.Attribute
-  clazz: 	player
-  id: 	Player_colour
-  modified: 	false
-  name: 	colour
-  propertyStyle: 	Bean
-  type: 	String
-  typeSignature: 	String
-
-- player_tokensLeft: 	org.fulib.classmodel.Attribute
-  clazz: 	player
-  id: 	Player_tokensLeft
-  modified: 	false
-  name: 	tokensLeft
-  propertyStyle: 	Bean
-  type: 	int
-  typeSignature: 	int
-
 - player_placedTokens: 	org.fulib.classmodel.AssocRole
   aggregation: 	false
   cardinality: 	42
@@ -113,15 +94,6 @@
   name: 	game
   other: 	connectFour_players
   propertyStyle: 	Bean
-
-- field_TokenOnMe: 	org.fulib.classmodel.Attribute
-  clazz: 	field
-  id: 	Field_TokenOnMe
-  modified: 	false
-  name: 	TokenOnMe
-  propertyStyle: 	Bean
-  type: 	boolean
-  typeSignature: 	boolean
 
 - field_token: 	org.fulib.classmodel.AssocRole
   aggregation: 	false
