@@ -1,7 +1,6 @@
 package de.uniks.pmws2324.cf;
 
 import de.uniks.pmws2324.cf.controller.IngameController;
-import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -24,8 +23,7 @@ class FullGameTest extends ApplicationTest {
     }
 
     @Test
-    public void winNormalGameTest()
-    {
+    public void winNormalGameTest() {
         //check stageTitle
         Assertions.assertEquals(stage.getTitle(), "ConnectFour");
         //go through Setup:
@@ -40,25 +38,25 @@ class FullGameTest extends ApplicationTest {
         verifyThat("#turnInfoLabel", hasText("It's " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getActivePlayer().getName() + "'s turn..."));
         verifyThat("#player1NameLabel", hasText("Player: " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getName()));
         verifyThat("#player2NameLabel", hasText("Player: " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getName()));
-        verifyThat("#player1TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getPlacedTokens().size() + " Tokens left"));
-        verifyThat("#player2TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getPlacedTokens().size() + " Tokens left"));
+        verifyThat("#player1TokensLeftLabel", hasText(21 - ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getPlacedTokens().size() + " Tokens left"));
+        verifyThat("#player2TokensLeftLabel", hasText(21 - ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getPlacedTokens().size() + " Tokens left"));
 
         //click on Canvas
         moveTo("#gameBoardCanvas");
         //place Tokens in two one-coloured columns
         // always check if the labels have the right texts
-        for (int i=0; i<4; i++)
-        {
+        for (int i = 0; i < 4; i++) {
             moveBy(50, 0);
             clickOn();
-            if(i==3)
-            {break;}
+            if (i == 3) {
+                break;
+            }
             verifyThat("#turnInfoLabel", hasText("It's " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getActivePlayer().getName() + "'s turn..."));
-            moveBy(-50,0);
+            moveBy(-50, 0);
             clickOn();
             verifyThat("#turnInfoLabel", hasText("It's " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getActivePlayer().getName() + "'s turn..."));
-            verifyThat("#player1TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getPlacedTokens().size() + " Tokens left"));
-            verifyThat("#player2TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getPlacedTokens().size() + " Tokens left"));
+            verifyThat("#player1TokensLeftLabel", hasText(21 - ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getPlacedTokens().size() + " Tokens left"));
+            verifyThat("#player2TokensLeftLabel", hasText(21 - ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getPlacedTokens().size() + " Tokens left"));
         }
         //save playername of winning Player for later
         String winningPlayer = ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getName();

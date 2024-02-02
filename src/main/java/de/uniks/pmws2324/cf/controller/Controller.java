@@ -10,8 +10,7 @@ public abstract class Controller {
     public Parent parent;
 
 
-    public Controller(App app)
-    {
+    public Controller(App app) {
         this.app = app;
     }
 
@@ -25,8 +24,7 @@ public abstract class Controller {
     public abstract Parent render();
 
 
-    public void destroy()
-    {
+    public void destroy() {
         this.app = null;
     }
 }

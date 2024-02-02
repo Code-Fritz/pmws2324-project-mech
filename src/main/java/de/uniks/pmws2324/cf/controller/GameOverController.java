@@ -13,10 +13,7 @@ import javafx.scene.text.Text;
 
 import java.io.IOException;
 
-import static de.uniks.pmws2324.cf.Constants.STANDARDCOLOR1;
-import static de.uniks.pmws2324.cf.Constants.STANDARDCOLOR2;
-
-public class GameOverController extends Controller{
+public class GameOverController extends Controller {
 
     @FXML
     Text playAgainEmotionLabel;
@@ -51,15 +48,13 @@ public class GameOverController extends Controller{
     }
 
     @Override
-    public Parent render()
-    {
-        DropShadow shadow = new  DropShadow();
+    public Parent render() {
+        DropShadow shadow = new DropShadow();
         shadow.setHeight(20);
         shadow.setOffsetY(3);
         shadow.setSpread(0.4);
         //setting initialValue for the WinnerInfo and playAgain-Button depending on the phase
-        switch (phase)
-        {
+        switch (phase) {
             case GAME:
                 winnerInfoLabel.setText("Something went wrong...");
                 System.out.println("Something went wrong. Game loaded GameOverScreen, although the actual Phase is Game...");
@@ -100,7 +95,6 @@ public class GameOverController extends Controller{
     private void handleToSetupScreen(ActionEvent actionEvent) {
         app.showSetupScreen();
     }
-
 
 
     @Override

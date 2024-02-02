@@ -22,7 +22,7 @@ public class GenModel implements ClassModelDecorator {
     {
         //Player-Attributes
         String name;
-        //TODO überprüfen, was notwendig?
+
         //Player-References
         @Link ("players")
         ConnectFour game;

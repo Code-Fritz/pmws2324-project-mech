@@ -12,8 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GameServiceTest {
     @Test
-    public void initGameTest()
-    {
+    public void initGameTest() {
         //create Game
         GameService gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
@@ -23,23 +22,20 @@ public class GameServiceTest {
         assertNotNull(gameService.getConnectFour().getFirstField());
         //go through whole gameboard(snakelike): check if it is 7*6
         Field actF = gameService.getConnectFour().getFirstField();
-        for (int r = 0; r < 3;r++)
-        {
-            for (int c=0; c < 6; c++)
-            {
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 6; c++) {
                 assertNotNull(actF.getRight());
                 actF = actF.getRight();
             }
             actF = actF.getBelow();
-            for (int c=0; c < 6; c++)
-            {
+            for (int c = 0; c < 6; c++) {
                 assertNotNull(actF.getLeft());
                 actF = actF.getLeft();
             }
             actF = actF.getBelow();
         }
 
-        List <Player> player = gameService.getConnectFour().getPlayers();
+        List<Player> player = gameService.getConnectFour().getPlayers();
         //check 1st Player
         assertNotNull(player.get(0));
         assertEquals("Clemens", player.get(0).getName());
@@ -50,12 +46,11 @@ public class GameServiceTest {
         assertEquals(21, 21 - player.get(1).getPlacedTokens().size());
 
         //check whether there is an active player
-        assertNotNull (gameService.getConnectFour().getActivePlayer());
+        assertNotNull(gameService.getConnectFour().getActivePlayer());
     }
 
     @Test
-    public void placeTokenTest()
-    {
+    public void placeTokenTest() {
         //create Game
         GameService gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
@@ -64,8 +59,7 @@ public class GameServiceTest {
         int tP1 = gameService.getConnectFour().getPlayers().get(0).getPlacedTokens().size();
 
         //fill 1st column with tokens
-        for (int i=0; i<ROWS; i++)
-        {
+        for (int i = 0; i < ROWS; i++) {
             //check whether the placement was successful and returned true
             assertTrue(gameService.placeToken(1));
             //checking whether leftTokens of the active player get reduced correctly
@@ -81,21 +75,21 @@ public class GameServiceTest {
 
         //check whether all tokens (with right owner) are on the right field
         Field actF = gameService.getConnectFour().getFirstField();
-        for (int i=0; i<ROWS; i++)
-        {
+        for (int i = 0; i < ROWS; i++) {
             assertNotNull(actF.getToken());
             assertEquals(gameService.getConnectFour().getPlayers().get(0), actF.getToken().getOwner());
             //next line helps, accessing 1 field of 2nd column easily by actF.getRight()
-            if(i==ROWS-1){break;}
+            if (i == ROWS - 1) {
+                break;
+            }
             actF = actF.getBelow();
         }
-        actF= actF.getRight();
+        actF = actF.getRight();
         assertEquals(gameService.getConnectFour().getPlayers().get(1), actF.getToken().getOwner());
     }
 
     @Test
-    public void checkPhaseTest()
-    {
+    public void checkPhaseTest() {
         //create Game
         GameService gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
@@ -111,8 +105,7 @@ public class GameServiceTest {
         assertEquals(Phase.GAME, gameService.checkPhase());
         //checking with different player
         gameService.getConnectFour().setActivePlayer(gameService.getConnectFour().getPlayers().get(1));
-        for (int i = 0; i<3; i++)
-        {
+        for (int i = 0; i < 3; i++) {
             gameService.placeToken(5);
             assertEquals(Phase.GAME, gameService.checkPhase());
         }
@@ -149,12 +142,11 @@ public class GameServiceTest {
         //create fresh Game & fill gameboard with tokens (except one field)
         gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
-        for (int c = 1; c <= COLUMNS; c++)
-        {
-            for (int i = 1; i <= ROWS; i++)
-            {
-                if (c==COLUMNS && i==ROWS)
-                {break;}
+        for (int c = 1; c <= COLUMNS; c++) {
+            for (int i = 1; i <= ROWS; i++) {
+                if (c == COLUMNS && i == ROWS) {
+                    break;
+                }
                 gameService.placeToken(c);
             }
         }
@@ -168,16 +160,14 @@ public class GameServiceTest {
     //Test shall not test the functions of checkPhase() or placeToken()
     // !!! Therefore it tests the private Method alternateActPLayers() & the correct return of finishMove() !!!
     @Test
-    public void FinishMoveTest()
-    {
+    public void FinishMoveTest() {
         //create Game
         GameService gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
 
         // creating little gamescenario
         // Testing for alternating actPlayers & the return GAME from finshMove()
-        for (int i = 0; i<3; i++)
-        {
+        for (int i = 0; i < 3; i++) {
             assertEquals(gameService.getConnectFour().getActivePlayer(), gameService.getConnectFour().getPlayers().get(0));
             gameService.placeToken(1);
             assertEquals(gameService.finishMove(), Phase.GAME);

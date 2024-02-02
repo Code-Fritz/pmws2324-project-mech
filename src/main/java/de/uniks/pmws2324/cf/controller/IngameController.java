@@ -8,8 +8,7 @@ import de.uniks.pmws2324.cf.Main;
 import de.uniks.pmws2324.cf.model.ConnectFour;
 import de.uniks.pmws2324.cf.model.Field;
 import de.uniks.pmws2324.cf.service.GameService;
-import de.uniks.pmws2324.cf.util.PCLTriple;
-import de.uniks.pmws2324.cf.util.Phase;
+import de.uniks.pmws2324.cf.util.*;
 import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -52,6 +51,7 @@ public class IngameController extends Controller {
     @FXML
     Button returnToSetupButton;
 
+    //is set to true when game is Won & just assures that no player can place another Token after ended Game
     private boolean gameOver = false;
     private GameService gameService;
     //List to store all registered PropertyChangeListeners with its Properties and Objects
