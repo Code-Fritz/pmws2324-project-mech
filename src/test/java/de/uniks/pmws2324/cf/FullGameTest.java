@@ -66,6 +66,7 @@ class FullGameTest extends ApplicationTest {
         String winningPlayer = ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getName();
         sleep(4000);
         //after GameOverScreen opened:
+        // check that the right winner gets displayed
         verifyThat("#winnerInfoLabel", hasText(winningPlayer + " won the Game!!!"));
     }
 }
