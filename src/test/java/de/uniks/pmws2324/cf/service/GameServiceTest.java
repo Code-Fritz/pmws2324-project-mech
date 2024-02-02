@@ -43,13 +43,11 @@ public class GameServiceTest {
         //check 1st Player
         assertNotNull(player.get(0));
         assertEquals("Clemens", player.get(0).getName());
-        assertEquals(COLOR1STRING, player.get(0).getColour());
-        assertEquals(21, player.get(0).getTokensLeft());
+        assertEquals(21, 21 - player.get(0).getPlacedTokens().size());
         //check 2nd Player
         assertNotNull(player.get(1));
         assertEquals("Natascha", player.get(1).getName());
-        assertEquals(COLOR2STRING, player.get(1).getColour());
-        assertEquals(21, player.get(1).getTokensLeft());
+        assertEquals(21, 21 - player.get(1).getPlacedTokens().size());
 
         //check whether there is an active player
         assertNotNull (gameService.getConnectFour().getActivePlayer());
@@ -62,8 +60,8 @@ public class GameServiceTest {
         GameService gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
 
-        //saving LeftTokens from Player1
-        int tL1 = gameService.getConnectFour().getPlayers().get(0).getTokensLeft();
+        //saving TokensPlaced amount from Player1
+        int tP1 = gameService.getConnectFour().getPlayers().get(0).getPlacedTokens().size();
 
         //fill 1st column with tokens
         for (int i=0; i<ROWS; i++)
@@ -71,8 +69,8 @@ public class GameServiceTest {
             //check whether the placement was successful and returned true
             assertTrue(gameService.placeToken(1));
             //checking whether leftTokens of the active player get reduced correctly
-            tL1--;
-            assertEquals(tL1, gameService.getConnectFour().getPlayers().get(0).getTokensLeft());
+            tP1++;
+            assertEquals(tP1, gameService.getConnectFour().getPlayers().get(0).getPlacedTokens().size());
         }
         //try to add another token to 1st column and check, whether false is returned
         assertFalse(gameService.placeToken(1));
@@ -151,18 +149,15 @@ public class GameServiceTest {
         //create fresh Game & fill gameboard with tokens (except one field)
         gameService = new GameService();
         gameService.initGame("Clemens", "Natascha");
-        for (int c = 1; c == COLUMNS; c++)
+        for (int c = 1; c <= COLUMNS; c++)
         {
-            for (int i = 1; i == ROWS; i++)
+            for (int i = 1; i <= ROWS; i++)
             {
                 if (c==COLUMNS && i==ROWS)
                 {break;}
                 gameService.placeToken(c);
             }
         }
-        //set tokens left to simulate a 'normal' game with alternating active players
-        gameService.getConnectFour().getPlayers().get(0).setTokensLeft(0);
-        gameService.getConnectFour().getPlayers().get(1).setTokensLeft(1);
         //place last token with different player
         gameService.getConnectFour().setActivePlayer(gameService.getConnectFour().getPlayers().get(1));
         gameService.placeToken(7);

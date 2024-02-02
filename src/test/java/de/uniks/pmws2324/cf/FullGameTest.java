@@ -40,8 +40,6 @@ class FullGameTest extends ApplicationTest {
         verifyThat("#turnInfoLabel", hasText("It's " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getActivePlayer().getName() + "'s turn..."));
         verifyThat("#player1NameLabel", hasText("Player: " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getName()));
         verifyThat("#player2NameLabel", hasText("Player: " + ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getName()));
-        verifyThat("#player1ColourLabel", hasText("Colour: " + Constants.COLOR1STRING));
-        verifyThat("#player2ColourLabel", hasText("Colour: " + Constants.COLOR2STRING));
         verifyThat("#player1TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getPlacedTokens().size() + " Tokens left"));
         verifyThat("#player2TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getPlacedTokens().size() + " Tokens left"));
 
