@@ -60,7 +60,7 @@ class FullGameTest extends ApplicationTest {
             verifyThat("#player1TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getPlacedTokens().size() + " Tokens left"));
             verifyThat("#player2TokensLeftLabel", hasText( 21- ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(1).getPlacedTokens().size() + " Tokens left"));
         }
-        //save playername of winning PLayer for later
+        //save playername of winning Player for later
         String winningPlayer = ((IngameController) app.getMyController()).getGameService().getConnectFour().getPlayers().get(0).getName();
         sleep(4000);
         //after GameOverScreen opened:
