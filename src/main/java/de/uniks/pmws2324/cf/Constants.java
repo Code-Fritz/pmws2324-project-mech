@@ -13,6 +13,7 @@ public class Constants {
     public static final Color COLOREMPTY = Color.rgb(227,227,227);
     public static final Color STANDARDCOLOR1 = Color.DARKRED;
     public static final Color STANDARDCOLOR2 = Color.YELLOW;
+    public static final Color MEMORYMODECOLOR = Color.DARKGRAY;
     public static final int ROWS = 6;
     public static final int COLUMNS = 7;
     public static final int TOKENSPERPLAYER = ROWS*COLUMNS/2;

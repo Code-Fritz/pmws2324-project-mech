@@ -3,6 +3,7 @@ package de.uniks.pmws2324.cf.controller;
 
 import de.uniks.pmws2324.cf.App;
 import static de.uniks.pmws2324.cf.Constants.*;
+
 import de.uniks.pmws2324.cf.Main;
 import de.uniks.pmws2324.cf.model.ConnectFour;
 import de.uniks.pmws2324.cf.model.Field;
@@ -13,13 +14,20 @@ import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.Effect;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 
 import java.beans.PropertyChangeEvent;
@@ -31,7 +39,9 @@ import java.util.*;
 public class IngameController extends Controller {
 
     @FXML
-    ImageView player1Icon;
+    Circle icon1Background;
+    @FXML
+    Circle icon2Background;
     @FXML
     Button giveUpButton;
     @FXML
@@ -88,8 +98,8 @@ public class IngameController extends Controller {
         //set initial Labelvalues
         refresh(null);
         //set backgroundcolours of playerIcons
-        //TODO set backgroundcolor of PlayerIcons :), nicht gebrauchte icons löschen, ausrichtung player 2 fixen
-        //player1Icon.
+        icon1Background.setFill(app.getColorPlayer1());
+        icon2Background.setFill(app.getColorPlayer2());
         //draws Gameboard onto the Canvas every frame from now on
         refreshAnimation.start();
         //register buttons

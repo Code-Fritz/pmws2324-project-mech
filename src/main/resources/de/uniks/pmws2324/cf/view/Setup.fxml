@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ColorPicker?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
@@ -15,9 +16,9 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="260.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.uniks.pmws2324.cf.controller.SetupController">
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="300.0" minWidth="-Infinity" prefHeight="300.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.uniks.pmws2324.cf.controller.SetupController">
    <children>
-      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="20.0" style="-fx-background-color: #E3E3E3;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="500.0" prefWidth="500.0" spacing="15.0" style="-fx-background-color: #E3E3E3;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <TextFlow lineSpacing="2.0" textAlignment="CENTER">
                <children>
@@ -52,9 +53,10 @@
                   <Insets bottom="-10.0" />
                </VBox.margin>
             </TextFlow>
-            <HBox prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+            <Separator prefWidth="200.0" />
+            <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="150.0" VBox.vgrow="ALWAYS">
                <children>
-                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="400.0" prefHeight="200.0" prefWidth="100.0" spacing="4.0" HBox.hgrow="SOMETIMES">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
@@ -88,11 +90,15 @@
                         <TextField fx:id="player2Textfield" prefHeight="26.0" prefWidth="138.0" />
                      </children>
                   </VBox>
-                  <Button fx:id="startGameButton" defaultButton="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Start the new game" textFill="#ecfdff">
-                     <HBox.margin>
-                        <Insets bottom="5.0" left="30.0" right="15.0" top="25.0" />
-                     </HBox.margin>
-                  </Button>
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                     <children>
+                        <CheckBox fx:id="memoryModeBox" mnemonicParsing="false" text="Memory-Mode" />
+                        <Button fx:id="startGameButton" defaultButton="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" style="-fx-background-color: #7BD5FC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-border-color: #3592FC; -fx-font-size: 15; -fx-font-weight: bold; -fx-underline: true;" text="Start the new game" textFill="#ecfdff" VBox.vgrow="ALWAYS" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+                     </padding>
+                  </VBox>
                </children>
                <VBox.margin>
                   <Insets />
@@ -102,6 +108,11 @@
                </padding>
             </HBox>
             <Separator prefHeight="18.0" prefWidth="460.0" VBox.vgrow="ALWAYS" />
+            <TextFlow textAlignment="CENTER">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ConnectFour by Fritz Pietzsch 2024" />
+               </children>
+            </TextFlow>
          </children>
          <opaqueInsets>
             <Insets />

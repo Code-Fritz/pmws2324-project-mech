@@ -6,12 +6,17 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
+import static de.uniks.pmws2324.cf.Constants.*;
+
 public class SetupController extends Controller {
+    @FXML
+    CheckBox memoryModeBox;
     @FXML
     ColorPicker colourPicker2;
     @FXML
@@ -46,11 +51,44 @@ public class SetupController extends Controller {
         player1Textfield.setPromptText("Type a name...");
         player2Textfield.setPromptText("Type a name....");
         //set standard colors
-        colourPicker1.setValue(Constants.STANDARDCOLOR1);
-        colourPicker2.setValue(Constants.STANDARDCOLOR2);
+        colourPicker1.setValue(STANDARDCOLOR1);
+        colourPicker2.setValue(STANDARDCOLOR2);
+        //register SetOnActions for ColorPickers, to assure 2 Players can't pick the same color
+        colourPicker1.setOnAction((colorChosen)-> {resetToStandard();} );
+        colourPicker2.setOnAction((colorChosen)-> {resetToStandard();} );
+        //
+        memoryModeBox.setOnAction((boxClicked)-> {setMemoryMode();} );
         //register buttons
         startGameButton.setOnAction(this::handleNewGame);
         return this.parent;
+    }
+
+
+    private void setMemoryMode() {
+        if (memoryModeBox.isSelected())
+        {
+            colourPicker1.setValue(MEMORYMODECOLOR);
+            colourPicker2.setValue(MEMORYMODECOLOR);
+            colourPicker1.setDisable(true);
+            colourPicker2.setDisable(true);
+        }
+        else{
+            colourPicker1.setValue(STANDARDCOLOR1);
+            colourPicker2.setValue(STANDARDCOLOR2);
+            colourPicker1.setDisable(false);
+            colourPicker2.setDisable(false);
+        }
+    }
+
+    //is called everytime a PLayer choses a color via a ColorPicker
+    // if the two PLayers chose the same color, it resets them to standardColor
+    private void resetToStandard() {
+        if(colourPicker1.getValue().equals(colourPicker2.getValue()))
+        {
+            colourPicker1.setValue(STANDARDCOLOR1);
+            colourPicker2.setValue(STANDARDCOLOR2);
+            System.out.println("The two players chose the same color. Please choose again...");
+        }
     }
 
     //Pressing the startGameButton will get the app to destroy this SetupController and show new InGameScreen

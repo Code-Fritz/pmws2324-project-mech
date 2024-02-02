@@ -22,7 +22,7 @@ public class GenModel implements ClassModelDecorator {
     {
         //Player-Attributes
         String name;
-        //TODO make it color
+        //TODO überprüfen, was notwendig?
         String colour;
         int tokensLeft;
         //Player-References

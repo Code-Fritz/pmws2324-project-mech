@@ -2,11 +2,13 @@ package de.uniks.pmws2324.cf;
 
 import de.uniks.pmws2324.cf.controller.*;
 import de.uniks.pmws2324.cf.util.Phase;
+import fr.brouillard.oss.cssfx.CSSFX;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import org.kordamp.bootstrapfx.BootstrapFX;
 
 
 public class App extends Application {
@@ -84,6 +86,8 @@ public class App extends Application {
         Scene scene = new Scene(myController.render());
         stage.close();
         stage.setScene(scene);
+        scene.getStylesheets().add(BootstrapFX.bootstrapFXStylesheet());
+        CSSFX.start();
         stage.show();
     }
 
