@@ -96,17 +96,19 @@ public class SetupController extends Controller {
     // those are fetched from the 2 textfields
     private void handleNewGame(ActionEvent actionEvent)
     {
+        app.setColorPlayer1(colourPicker1.getValue());
+        app.setColorPlayer2(colourPicker2.getValue());
         if(player1Textfield.getText().isEmpty() && player2Textfield.getText().isEmpty())
         {
-            app.setColorPlayer1(colourPicker1.getValue());
-            app.setColorPlayer2(colourPicker2.getValue());
             app.showIngameScreen(Constants.STANDARDNAME1, Constants.STANDARDNAME2);
-
+        }
+        else if (player1Textfield.getText().isEmpty() && !player2Textfield.getText().isEmpty()){
+            app.showIngameScreen(STANDARDNAME1, player2Textfield.getText());
+        }
+        else if (!player1Textfield.getText().isEmpty() && player2Textfield.getText().isEmpty()){
+            app.showIngameScreen(player1Textfield.getText(), STANDARDNAME2);
         }else {
-            app.setColorPlayer1(colourPicker1.getValue());
-            app.setColorPlayer2(colourPicker2.getValue());
             app.showIngameScreen(player1Textfield.getText(), player2Textfield.getText());
-
         }
     }
 }
